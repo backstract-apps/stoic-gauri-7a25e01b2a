@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stoic-gauri-7a25e01b2a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-f3dac2-coll-9664989e20ad44fb9d30036e895e4d9d/ # e.g. /infallible-naveen-... stoic-gauri-7a25e01b2a/
+  scaleTargetRef:
+    name: stoic-gauri-7a25e01b2a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stoic-gauri-7a25e01b2a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

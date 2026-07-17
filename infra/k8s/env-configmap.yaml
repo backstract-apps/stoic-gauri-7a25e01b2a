@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-configmap-coll-9664989e20ad44fb9d30036e895e4d9d-deployment-df03ee65-7b16-44e8-8331-efe47ac33b1f
+  namespace: apps-release
+data:
+    TELEGRAM_BOT_TOKEN: "key_070563f26e4945a9abded6f7fed2d5d7"
